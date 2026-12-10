@@ -1,0 +1,158 @@
+.servers-panel {
+  display: grid;
+  gap: var(--panel-gap);
+  padding: var(--panel-padding);
+}
+
+.servers-heading,
+.server-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.servers-heading h2 {
+  font-size: clamp(1.07rem, 1.6vw, 1.22rem);
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+
+.servers-tools,
+.servers-refresh {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.servers-tools {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+.servers-region {
+  width: 12rem;
+  max-width: 100%;
+}
+
+.servers-region .combobox {
+  width: 100%;
+}
+
+.servers-countdown {
+  min-width: 10ch;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.servers-count,
+.server-copy p,
+.server-details {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.servers-count {
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.servers-count:empty,
+.servers-feedback:empty,
+.servers-content:empty {
+  display: none;
+}
+
+.servers-list {
+  border-top: 1px solid var(--border);
+}
+
+.server-row {
+  padding-block: 1rem;
+}
+
+.server-row:last-child {
+  padding-bottom: 0;
+}
+
+.server-copy {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.server-copy h3 {
+  font-size: 0.97rem;
+  font-weight: 610;
+  line-height: 1.4;
+}
+
+.server-copy p {
+  margin-top: 0.3rem;
+}
+
+.server-details {
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.server-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text);
+  font-weight: 575;
+}
+
+.server-status[data-joinable="true"] {
+  color: var(--positive-text);
+}
+
+.server-status::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.servers-error {
+  color: #f0b3b0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .servers-tools {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .servers-region {
+    flex: 1 1 10rem;
+  }
+
+  .servers-refresh {
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .server-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
+  }
+}

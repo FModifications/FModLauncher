@@ -1,0 +1,28 @@
+.combobox {
+  position: relative;
+  flex: 0 0 auto;
+  width: 9.5rem;
+  max-width: 100%;
+}
+
+.combobox select {
+  width: 100%;
+  padding-right: 2rem;
+  appearance: none;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 560;
+}
+
+.combobox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}

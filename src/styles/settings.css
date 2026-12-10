@@ -1,0 +1,221 @@
+.account-panel {
+  padding: 20px;
+}
+.account-panel > .muted {
+  margin: 7px 0 18px;
+}
+.browser-login-status {
+  min-height: 2.75rem;
+  margin-block: 0.875rem 0.5rem;
+  line-height: 1.6;
+}
+.browser-login-status.error-text {
+  color: #f0a6a6;
+}
+.account-signup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.account-signup p {
+  font-size: 0.6875rem;
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+}
+.preferences-panel .setting-row {
+  padding: var(--panel-padding);
+}
+.preferences-panel .setting-row + .setting-row {
+  border-top: 1px solid var(--border);
+}
+.setting-row strong {
+  font-size: 1rem;
+  font-weight: 575;
+}
+.setting-row p {
+  font-size: 0.88rem;
+  font-weight: 400;
+  margin-top: 0.3rem;
+}
+.update-panel {
+  padding: var(--panel-padding);
+  display: grid;
+  gap: 15px;
+}
+.update-panel strong {
+  font-size: 1rem;
+  font-weight: 575;
+}
+.update-message {
+  font-size: 0.88rem;
+  margin-top: 6px;
+}
+.version-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: var(--panel-gap);
+}
+.is-locked .content {
+  border-radius: 0;
+}
+.is-locked .download-activity {
+  display: none;
+}
+.is-locked .content > .loading-state {
+  min-height: 100%;
+}
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100%;
+  padding: 1.5rem;
+}
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: 0.75rem;
+  min-height: 20rem;
+  padding: 2rem;
+  border: 1px solid #ffffff12;
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, #11182720, #111827f2),
+    url("../assets/season-eight.png") center / cover;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+}
+.login-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.login-brand h1 {
+  font-size: 1.75rem;
+}
+.login-brand p {
+  max-width: 16rem;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+.login-page .account-panel {
+  justify-self: center;
+  width: 100%;
+  max-width: 25rem;
+  padding: 1.5rem;
+}
+.login-page .account-panel > h3 {
+  font-size: 1.25rem;
+}
+.login-page .button {
+  width: 100%;
+  min-height: 2.25rem;
+}
+@media (max-height: 600px), (max-width: 760px) {
+  .login-page {
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .login-brand,
+  .login-page .account-panel {
+    padding: 1.25rem;
+  }
+}
+@media (max-width: 600px) {
+  .login-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .login-brand {
+    min-height: 0;
+  }
+  .login-mark {
+    display: none;
+  }
+}
+@media (max-height: 600px) {
+  .login-page .account-panel {
+    padding: 1rem;
+  }
+  .login-page .account-signup {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+  }
+}
+
+.account-overview,
+.account-detail-content {
+  display: grid;
+  gap: var(--panel-gap);
+}
+.account-overview .button {
+  justify-self: start;
+}
+.account-details {
+  margin: 0;
+  padding-inline: var(--panel-padding);
+}
+.account-details > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.6fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+}
+.account-details > div + div {
+  border-top: 1px solid var(--border);
+}
+.account-details dt,
+.account-sign-in-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.account-details dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+.copy-value {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.copy-value:hover {
+  color: var(--text);
+}
+@media (max-width: 500px) {
+  .account-details > div {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
+
+.clipboard-input {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+}

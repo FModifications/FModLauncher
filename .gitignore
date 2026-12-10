@@ -1,0 +1,15 @@
+debug
+target
+node_modules/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+src-tauri/gen/
+**/*.rs.bk
+*.pdb
+**/mutants.out*/
+rustc-ice-*.txt
+.DS_Store

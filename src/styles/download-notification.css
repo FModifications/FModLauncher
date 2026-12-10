@@ -1,0 +1,169 @@
+.notification-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  max-width: calc(100vw - 40px);
+  pointer-events: none;
+}
+.notification-dock #notifications {
+  position: static;
+  pointer-events: auto;
+}
+.notification-dock #notifications:empty {
+  display: none;
+}
+.download-activity {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0.3rem;
+  border: 1px solid #ffffff15;
+  border-radius: 1.75rem;
+  background: #1b2535;
+  box-shadow: 0 6px 24px #0005;
+  pointer-events: auto;
+  transition:
+    border-color var(--motion-control),
+    background-color var(--motion-control);
+}
+.download-activity:hover {
+  border-color: #ffffff28;
+  background: #202c3e;
+}
+.download-indicator {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #e8d7ad;
+}
+.download-indicator-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 2.3;
+  transform: rotate(-90deg);
+}
+.download-ring-track {
+  stroke: #ffffff15;
+}
+.download-ring-progress {
+  stroke: currentColor;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--motion-control) var(--motion-ease);
+}
+.download-indicator-ring[data-indeterminate="true"] {
+  transform: rotate(0deg);
+  animation: spin 850ms linear infinite;
+}
+.download-indicator-ring[data-indeterminate="true"] .download-ring-progress {
+  stroke-dasharray: 24 76;
+}
+.download-indicator-center {
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.download-indicator[data-state="paused"] {
+  color: #b8babd;
+}
+.download-notice[data-state="complete"] .download-notice-mark {
+  color: #a7c8af;
+}
+.download-indicator[data-state="error"],
+.download-notice[data-state="error"] .download-notice-mark {
+  color: #e6a8a8;
+}
+.download-notice {
+  width: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transform: translateX(0.75rem);
+  transition:
+    width var(--motion-card) var(--motion-ease),
+    opacity var(--motion-control),
+    transform var(--motion-card) var(--motion-ease),
+    visibility var(--motion-card);
+}
+.download-activity[data-expanded="true"] .download-notice {
+  width: min(17rem, calc(100vw - 7rem));
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+.download-notice-header {
+  display: flex;
+  align-items: center;
+  width: min(17rem, calc(100vw - 7rem));
+  padding: 0 0.75rem;
+  gap: 0.5rem;
+}
+.download-notice-open,
+.download-notice-close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.download-notice-open {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 0.65rem;
+}
+.download-notice-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #e8d7ad;
+}
+.download-notice-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.download-notice-copy.is-inline {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.download-notice-title {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.download-notice-detail {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.download-notice-close {
+  color: var(--muted);
+}
+.download-notice-close:hover {
+  color: #fff;
+}
+.download-notice .download-notice-meter {
+  width: calc(100% - 1.5rem);
+  height: 0.15rem;
+  margin: 0.6rem 0.75rem 0;
+}
+.download-activity[data-state="complete"] {
+  border-color: #a7c8af38;
+}

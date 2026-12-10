@@ -1,0 +1,108 @@
+@import url("./motion.css");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #f5f5f5;
+  font-synthesis: none;
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  text-shadow: 0 0 1rem #00000080;
+}
+body {
+  height: 100%;
+  background-color: #a16d208c;
+  overflow: hidden;
+}
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  padding-top: 37%;
+  overflow: hidden;
+}
+.splash::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 140%;
+  aspect-ratio: 1919 / 1079;
+  transform: translate(-50%, -50%);
+  background: url("../assets/season-eight.png") center / cover;
+  mix-blend-mode: overlay;
+  filter: blur(0.2rem);
+  animation: splash-background 20s infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+.splash-center {
+  display: contents;
+}
+.mark,
+h1,
+#caption,
+#continue {
+  position: relative;
+  z-index: 5;
+}
+.mark {
+  width: 35%;
+  height: 35%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+#caption {
+  max-width: calc(100% - 24px);
+  font-size: 0.833333em;
+  text-align: center;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#continue {
+  display: block;
+  border: 1px solid #ffffff50;
+  background: #1a1c22b0;
+  border-radius: 2px;
+  color: inherit;
+  padding: 7px 14px;
+  margin: 12px auto 0;
+  font: inherit;
+  font-size: 0.833333em;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@keyframes splash-background {
+  0% {
+    translate: 0;
+  }
+  50% {
+    translate: -5% 5%;
+  }
+  100% {
+    translate: -5% -5%;
+  }
+}

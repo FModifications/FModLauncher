@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Launching FMod</title>
+    <link rel="stylesheet" href="./styles/fonts.css" />
+    <link rel="stylesheet" href="./styles/splash.css" />
+    <script type="module" src="./splash.js"></script>
+  </head>
+  <body>
+    <main class="splash" data-tauri-drag-region aria-busy="true">
+      <div class="splash-center" data-tauri-drag-region>
+        <img class="mark" src="./assets/mark.svg" alt="FMod" draggable="false" />
+        <h1>Launching FMod</h1>
+        <p id="caption">This may take a few seconds.</p>
+        <span id="status" class="sr-only" role="status">Getting things ready…</span>
+        <button id="continue" hidden>Open launcher</button>
+      </div>
+    </main>
+  </body>
+</html>

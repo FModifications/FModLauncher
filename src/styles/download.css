@@ -1,0 +1,86 @@
+@import url("./download-notification.css");
+
+.download-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: var(--panel-padding);
+}
+.download-rows > * + * {
+  margin-top: var(--panel-gap);
+}
+.download-row-copy {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+.download-row h2 {
+  font-size: 1.08rem;
+  font-weight: 590;
+}
+.download-row p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.download-validation {
+  margin: 0.5rem 1rem 0;
+  color: #c2a8aa;
+  font-size: 0.8rem;
+}
+.download-install-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 1rem 0 0;
+}
+.download-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+.download-progress {
+  margin-top: var(--panel-gap);
+  padding: var(--panel-padding);
+}
+.download-progress-group + .download-progress-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffffff12;
+}
+.download-progress-heading,
+.download-progress-details {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.download-progress-message {
+  color: #e5e7eb;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.download-percentage {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.download-progress .meter {
+  margin-top: 0.75rem;
+}
+.download-progress-details {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.download-progress[data-state="error"] .download-progress-message {
+  color: #e6a8a8;
+}
+.download-progress[data-state="paused"] .meter::-webkit-progress-value {
+  background: #9ca3af;
+}
+.download-progress[data-state="complete"] .meter::-webkit-progress-value {
+  background: #a7c8af;
+}

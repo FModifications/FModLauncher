@@ -1,0 +1,195 @@
+:root {
+  --motion-distance: 1;
+  --motion-control: 160ms;
+  --motion-enter: 380ms;
+  --motion-card: 420ms;
+  --motion-stagger: 44ms;
+  --motion-artwork: 820ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-loop: running;
+  scroll-behavior: smooth;
+}
+
+:root[data-motion-ready] .motion-page {
+  animation: page-arrive var(--motion-enter) var(--motion-ease);
+}
+
+:root[data-motion-ready] :is(.motion-item, .motion-list > *) {
+  animation: card-arrive var(--motion-card) var(--motion-ease) var(--motion-delay, 0ms) backwards;
+}
+
+.motion-list > * {
+  --motion-delay: 0ms;
+}
+
+.motion-list > :nth-child(2) {
+  --motion-delay: var(--motion-stagger);
+}
+
+.motion-list > :nth-child(3) {
+  --motion-delay: calc(2 * var(--motion-stagger));
+}
+
+.motion-list > :nth-child(4) {
+  --motion-delay: calc(3 * var(--motion-stagger));
+}
+
+.motion-list > :nth-child(5) {
+  --motion-delay: calc(4 * var(--motion-stagger));
+}
+
+.motion-list > :nth-child(n + 6) {
+  --motion-delay: calc(5 * var(--motion-stagger));
+}
+
+:root[data-motion-ready] [data-motion-quiet] :is(.motion-item, .motion-list > *) {
+  animation: none;
+}
+
+:root[data-motion-ready] .motion-artwork {
+  animation: artwork-settle var(--motion-artwork) var(--motion-ease);
+}
+
+:where(.button, .motion-nav, .text-button, .filter-group button, .field) {
+  transition:
+    background-color var(--motion-control),
+    border-color var(--motion-control),
+    color var(--motion-control),
+    opacity var(--motion-control),
+    transform var(--motion-control) var(--motion-ease);
+}
+
+:is(.button, .motion-nav, .filter-group button):active:not(:disabled) {
+  transform: scale(calc(1 - 0.02 * var(--motion-distance)));
+}
+
+.motion-hover,
+.motion-hover img {
+  transition:
+    translate var(--motion-control) var(--motion-ease),
+    scale var(--motion-enter) var(--motion-ease),
+    border-color var(--motion-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled, :active) {
+    transform: translateY(calc(-1px * var(--motion-distance)));
+  }
+
+  .motion-hover:hover {
+    translate: 0 calc(-2px * var(--motion-distance));
+  }
+
+  .motion-hover:hover img {
+    scale: calc(1 + 0.025 * var(--motion-distance));
+  }
+}
+
+.motion-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--motion-enter) var(--motion-ease),
+    opacity var(--motion-control),
+    visibility 0s var(--motion-enter);
+}
+
+.motion-disclosure-panel[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--motion-enter) var(--motion-ease),
+    opacity var(--motion-control);
+}
+
+.motion-disclosure-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.motion-pulse {
+  animation: activity-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0.76;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0.62;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes artwork-settle {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes activity-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--motion-enter) var(--motion-ease),
+      content-visibility var(--motion-enter) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+@supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
+  :root[data-motion-ready] details[open] > :not(summary) {
+    animation: card-arrive var(--motion-card) var(--motion-ease);
+  }
+}
+
+:root[data-reduced-motion="true"] {
+  --motion-distance: 0;
+  --motion-control: 0ms;
+  --motion-enter: 0ms;
+  --motion-card: 0ms;
+  --motion-stagger: 0ms;
+  --motion-artwork: 0ms;
+  --motion-loop: paused;
+  scroll-behavior: auto;
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

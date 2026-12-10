@@ -1,0 +1,20 @@
+{
+  "name": "fmod-launcher",
+  "version": "0.3.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run tauri -- dev",
+    "build": "npm run tauri -- build",
+    "format": "prettier --write src tests",
+    "lint": "prettier --check src tests && oxlint --deny-warnings src tests",
+    "typecheck": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "tauri": "node tauri.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "oxlint": "^1.0.0",
+    "prettier": "^3.0.0"
+  }
+}

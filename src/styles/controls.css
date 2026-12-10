@@ -1,0 +1,230 @@
+@import url("./combobox.css");
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  line-height: 1.17;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1rem;
+  margin-bottom: var(--panel-gap);
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-heading-main {
+  display: flex;
+  flex: 1 1 17rem;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1rem);
+  min-width: 0;
+}
+.page-heading-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: clamp(2.5rem, 5vw, 3.25rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.85rem;
+  background: var(--selected-surface);
+  color: var(--accent);
+}
+.page-heading-icon .icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.page-heading-copy {
+  min-width: 0;
+}
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 670;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.page-description {
+  max-width: 65ch;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.section-label {
+  margin: 20px 0 10px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 11px;
+}
+.section-heading h2 {
+  font-size: clamp(1.07rem, 1.6vw, 1.22rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.section-heading .section-label {
+  margin: 0;
+}
+.section-heading span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 580;
+  line-height: 1.35;
+  text-align: center;
+}
+.button .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.button:hover:not(:disabled) {
+  border-color: #415573;
+  background: var(--navigation-highlight);
+}
+.button.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.button.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: #b6d6ff;
+}
+.text-button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+  border: 0;
+  color: #adbbcc;
+  background: transparent;
+  font-size: 11px;
+}
+.text-button:hover {
+  color: #fff;
+}
+.text-button .icon {
+  width: 13px;
+  height: 13px;
+}
+input,
+select {
+  border: 1px solid #34445b;
+  background: #101b2b;
+  color: #edf0f6;
+  border-radius: 3px;
+  padding: 10px 11px;
+  min-width: 0;
+}
+input::placeholder {
+  color: #697c93;
+}
+input:focus,
+select:focus {
+  border-color: #91aecf;
+  outline: 1px solid #91aecf;
+}
+input[type="checkbox"] {
+  accent-color: #bdd2e8;
+  width: 14px;
+  height: 14px;
+}
+label {
+  font-size: 12px;
+  font-weight: 600;
+}
+.field-hint {
+  margin-top: 10px;
+  font-size: 11px;
+}
+.success-text {
+  color: #88bba3 !important;
+}
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#notifications {
+  position: fixed;
+  bottom: 18px;
+  right: 20px;
+  z-index: 20;
+  max-width: min(430px, calc(100vw - 40px));
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid #794d57;
+  border-radius: 4px;
+  color: #f2dde1;
+  background: #31222e;
+  box-shadow: 0 6px 24px #0005;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.toast.success {
+  border-color: #365f56;
+  background: #192d2d;
+  color: #c3ded4;
+}
+.toast.info {
+  border-color: #405978;
+  background: #1b2b42;
+  color: #cddcef;
+}
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 2px 3px;
+  font-size: 21px;
+}
