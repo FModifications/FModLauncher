@@ -1,6 +1,9 @@
 import { artworkUrl, request } from "../api/launcher.js";
+import { session } from "../api/session.js";
+import { loadContent } from "../ui/page-loader.js";
 import { element, emptyState, heading, runTask } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
+import { integrityCauses } from "./support-integrity.js";
 import { supportTopics } from "./support-topics.js";
 
 function opens(button, target) {
@@ -23,12 +26,54 @@ function topicSection(section) {
     {},
     section.items.map((item) => element("li", {}, item)),
   );
-  return element("section", { className: "support-section" }, element("h3", {}, section.title), list);
+  const commands = section.commands && element("pre", { className: "support-command" }, section.commands.join("\n"));
+  return element("section", { className: "support-section" }, element("h3", {}, section.title), list, commands);
 }
 
 function actionButton(action, index) {
   const button = element("button", { className: index === 0 ? "button primary" : "button", type: "button" }, icon("external"), action.label);
   return opens(button, action.target);
+}
+
+function integrityResult(diagnosis, openGuide) {
+  const cause = integrityCauses[diagnosis.cause];
+  const body = element(
+    "div",
+    { className: "support-topic-body support-check-result" },
+    element("h3", { className: `support-check-title is-${diagnosis.cause}` }, cause.title),
+    element("p", { className: "support-intro" }, cause.intro),
+    cause.sections.map(topicSection),
+  );
+
+  if (cause.note) {
+    body.append(element("p", { className: "support-note" }, cause.note));
+  }
+
+  const actions = cause.actions.map(actionButton);
+
+  if (cause.guide) {
+    actions.push(element("button", { className: "text-button", type: "button", onclick: () => openGuide(cause.guide) }, "Read the full guide", icon("arrow")));
+  }
+
+  if (actions.length) {
+    body.append(element("div", { className: "support-actions" }, actions));
+  }
+
+  return body;
+}
+
+function integrityCheck(openGuide) {
+  const result = element("div");
+  const run = () =>
+    loadContent(
+      result,
+      () => request("memoryIntegrity"),
+      (diagnosis) => integrityResult(diagnosis, openGuide),
+    );
+  const again = element("button", { className: "button", type: "button", onclick: run }, "Check again");
+  const title = element("div", { className: "support-check-heading" }, element("h2", {}, "Memory Integrity check"), again);
+  queueMicrotask(run);
+  return element("section", { className: "panel support-check" }, title, result);
 }
 
 function topicCard(topic) {
@@ -101,6 +146,19 @@ export default function supportPage() {
     guides.hidden = shown === 0;
   }
 
+  function openGuide(id) {
+    search.value = "";
+    filterGuides();
+    const topic = topics.find((card) => card.id === `support-${id}`);
+    const trigger = topic.querySelector(".support-topic-toggle");
+
+    if (trigger.getAttribute("aria-expanded") !== "true") {
+      trigger.click();
+    }
+
+    topic.scrollIntoView({ block: "start" });
+  }
+
   search.addEventListener("input", filterGuides);
   clear.addEventListener("click", () => {
     search.value = "";
@@ -108,6 +166,7 @@ export default function supportPage() {
     search.focus();
   });
 
-  const content = element("div", { className: "support-content" }, searchLabel, guides, empty, contact);
+  const check = session.platform === "windows" ? integrityCheck(openGuide) : null;
+  const content = element("div", { className: "support-content" }, check, searchLabel, guides, empty, contact);
   return element("section", { className: "page support-page" }, title, content);
 }

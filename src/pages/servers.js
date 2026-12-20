@@ -40,7 +40,8 @@ const statusLabels = {
 };
 
 function serverRow(server) {
-  const region = regionName(server.region);
+  const name = regionName(server.region);
+  const region = server.number ? `${name} #${server.number}` : name;
   const title = (server.status && server.playlist) || region;
   const mode = teamModes[server.teamSize ?? 0];
   const subtitle = [title !== region && region, mode].filter(Boolean).join(" · ");

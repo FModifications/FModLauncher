@@ -1,6 +1,7 @@
 #[cfg(windows)]
 mod anticheat;
 pub(crate) mod installation;
+pub(crate) mod integrity;
 pub(crate) mod process;
 #[cfg(windows)]
 mod windows;

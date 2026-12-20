@@ -150,6 +150,7 @@ pub fn start(root: &Path, account: &str, code: &str) -> Result<ProcessGroup, Str
         "-epicportal",
         "-skippatchcheck",
         "-nobe",
+        "-noreuseconn",
         "-fromfl=eac",
         "-fltoken=3db3ba5dcbd2e16703f3978d",
         "-AUTH_TYPE=exchangecode",

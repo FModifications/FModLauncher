@@ -210,3 +210,47 @@
 .support-contact .text-button:hover {
   color: var(--text);
 }
+
+.support-check {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.support-check-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.support-check-heading h2 {
+  font-size: 1.1rem;
+  font-weight: 640;
+}
+
+.support-check-result {
+  padding: 0;
+}
+
+.support-check-title {
+  font-size: 1rem;
+  font-weight: 640;
+}
+
+.support-check-title.is-running {
+  color: var(--positive-text);
+}
+
+.support-command {
+  margin: 0.6rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre;
+  user-select: text;
+}

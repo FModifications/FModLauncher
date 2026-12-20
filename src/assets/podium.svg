@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 138">
+  <defs>
+    <linearGradient id="gold" x1="0.24" y1="0" x2="0.76" y2="1">
+      <stop stop-color="#fffbd4"/>
+      <stop offset=".18" stop-color="#ffdf68"/>
+      <stop offset=".44" stop-color="#ffb416"/>
+      <stop offset=".5" stop-color="#fff295"/>
+      <stop offset=".74" stop-color="#ffcf32"/>
+      <stop offset=".9" stop-color="#c5730a"/>
+      <stop offset="1" stop-color="#fff3a6"/>
+    </linearGradient>
+    <linearGradient id="silver" x1=".24" y1="0" x2=".76" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".18" stop-color="#e4f4ff"/>
+      <stop offset=".44" stop-color="#90a6c8"/>
+      <stop offset=".5" stop-color="#fff"/>
+      <stop offset=".74" stop-color="#cee3ff"/>
+      <stop offset=".9" stop-color="#7086aa"/>
+      <stop offset="1" stop-color="#e7f2ff"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1=".24" y1="0" x2=".76" y2="1">
+      <stop stop-color="#fff1d2"/>
+      <stop offset=".18" stop-color="#ffb786"/>
+      <stop offset=".44" stop-color="#d86830"/>
+      <stop offset=".5" stop-color="#ffcc93"/>
+      <stop offset=".74" stop-color="#ff9e61"/>
+      <stop offset=".9" stop-color="#a34925"/>
+      <stop offset="1" stop-color="#ffc190"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2=".3" y2="1">
+      <stop stop-color="#304059"/>
+      <stop offset=".55" stop-color="#131d2f"/>
+      <stop offset="1" stop-color="#070d1d"/>
+    </linearGradient>
+    <g id="plumes">
+      <path d="M2 23 32 32 35 48 11 42ZM12 47 36 53 39 64 19 60Z"/>
+      <path fill="#fff" opacity=".75" d="M2 23 32 32 31 36ZM12 47 36 53 33 56Z"/>
+      <path fill="#371921" opacity=".4" d="M2 23 14 38 32 44 35 48 11 42ZM12 47 21 57 37 61 39 64 19 60Z"/>
+      <path d="M20 74 28 79 25 88ZM21 91 30 96 30 86 37 103ZM30 108 42 110 39 100 53 116ZM44 122 58 122 52 112 72 126ZM65 135 77 128 73 135Z"/>
+      <path fill="#fff" opacity=".62" d="M21 91 30 96 37 103ZM30 108 42 110 53 116ZM44 122 58 122 72 126Z"/>
+    </g>
+    <path id="rim" d="M80 3 138 24 122 93 80 121 38 93 22 24Z"/>
+    <g id="crest">
+      <use href="#plumes"/>
+      <use href="#plumes" transform="translate(160) scale(-1 1)"/>
+      <use href="#rim" stroke="#080f21" stroke-width="3"/>
+      <use href="#rim" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="#fff" opacity=".7" d="M22 24 80 3 80 7 28 27 38 93ZM138 24 122 93 118 90Z"/>
+      <path fill="#362032" opacity=".5" d="M80 3 138 24 131 28 80 7ZM38 93 80 116 122 93 80 121Z"/>
+      <path fill="url(#enamel)" d="M80 11 130 29 116 88 80 112 44 88 30 29Z"/>
+      <path fill="#050b19" opacity=".42" d="M80 11 130 29 116 88 80 112Z"/>
+      <path fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.6" d="M80 15 126 32 113 86 80 108 47 86 34 32Z"/>
+      <path d="M69 27 80 21 91 27 80 25ZM66 91 80 96 94 91 80 101Z"/>
+    </g>
+    <path id="first" d="M59 44 80 33H94L88 86H70L74 52 57 59Z"/>
+    <path id="second" d="M59 33H98L104 40 102 58 74 72H100L98 86H52L54 64 85 49 86 46H57Z"/>
+    <path id="third" d="M58 33H98L105 41 102 54 93 59 100 65 98 77 89 86H52L54 73H81L83 66H65L67 54H85L87 46H56Z"/>
+  </defs>
+  <g fill="url(#gold)" color="#fff4ba">
+    <use href="#crest"/>
+    <use href="#first" stroke="currentColor" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(160)" fill="url(#silver)" color="#f0faff">
+    <use href="#crest"/>
+    <use href="#second" stroke="currentColor" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(320)" fill="url(#bronze)" color="#ffe1bd">
+    <use href="#crest"/>
+    <use href="#third" stroke="currentColor" stroke-width="1.6"/>
+  </g>
+</svg>

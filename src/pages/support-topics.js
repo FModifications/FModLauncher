@@ -1,4 +1,4 @@
-const openBios = {
+export const openBios = {
   title: "Open your BIOS",
   ordered: true,
   items: [
@@ -9,7 +9,7 @@ const openBios = {
   ],
 };
 
-const saveBios = "Set it to Enabled, then press F10 and choose Yes to save and exit. Windows starts again by itself.";
+export const saveBios = "Set it to Enabled, then press F10 and choose Yes to save and exit. Windows starts again by itself.";
 
 export const supportTopics = [
   {

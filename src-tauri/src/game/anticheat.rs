@@ -16,7 +16,7 @@ pub fn available(root: &Path) -> bool {
     root.join(BOOTSTRAPPER).is_file() && root.join("EasyAntiCheat/Settings.json").is_file()
 }
 
-fn system_folder(folder: u32) -> Result<PathBuf, String> {
+pub(super) fn system_folder(folder: u32) -> Result<PathBuf, String> {
     let mut path = [0u16; 260];
     let status = unsafe {
         SHGetFolderPathW(

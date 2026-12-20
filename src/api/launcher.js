@@ -17,6 +17,7 @@ const commands = {
   checkout: "get_checkout",
   openCheckout: "open_checkout",
   quests: "get_quests",
+  leaderboard: "get_leaderboard",
   friends: "get_friends",
   friend: "update_friend",
   presence: "send_presence",
@@ -36,6 +37,7 @@ const commands = {
   launch: "launch_game",
   stop: "stop_game",
   game: "game_status",
+  memoryIntegrity: "memory_integrity",
 };
 
 export function artworkUrl(source) {

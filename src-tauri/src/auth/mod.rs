@@ -102,6 +102,25 @@ pub async fn get_quests(state: State<'_, AppState>) -> Result<Value, String> {
 }
 
 #[tauri::command]
+pub async fn get_leaderboard(
+    period: String,
+    sort: String,
+    state: State<'_, AppState>,
+) -> Result<Value, String> {
+    let mut url = state.backend.url(Endpoint::Leaderboard.path())?;
+    url.query_pairs_mut()
+        .append_pair("period", &period)
+        .append_pair("sort", &sort);
+    let path = format!("{}?{}", url.path(), url.query().unwrap_or_default());
+    let entries = state.backend.get(&path, true).await?;
+    if !entries.is_array() {
+        return Err("The server returned an invalid leaderboard.".into());
+    }
+
+    Ok(entries)
+}
+
+#[tauri::command]
 pub async fn get_friends(state: State<'_, AppState>) -> Result<Value, String> {
     state.backend.get(Endpoint::Friends.path(), true).await
 }

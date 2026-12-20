@@ -54,6 +54,7 @@ pub fn run() {
             auth::get_checkout,
             auth::open_checkout,
             auth::get_quests,
+            auth::get_leaderboard,
             auth::get_friends,
             auth::update_friend,
             auth::send_presence,
@@ -70,6 +71,7 @@ pub fn run() {
             game::launch_game,
             game::stop_game,
             game::game_status,
+            game::integrity::memory_integrity,
         ])
         .build(tauri::generate_context!())
         .expect("Could not start FMod Launcher");
