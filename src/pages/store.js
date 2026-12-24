@@ -118,7 +118,7 @@ function storeContent(store, buy) {
 export default function storePage() {
   const content = element("div", { className: "page-content" });
   const status = element("div", { className: "store-checkout", hidden: true, role: "status", "aria-live": "polite" });
-  const title = heading("Store", "Pay securely with Stripe. Purchases are added the next time you start FMod.");
+  const title = heading("Store", "Pay securely with Stripe. Purchases are added the next time you start FMod on PC.");
   const page = element("section", { className: "page store-page" }, title, status, content);
   let checkout = null;
   let openingCheckout = null;
@@ -194,7 +194,7 @@ export default function storePage() {
       }
 
       if (result.status === "succeeded") {
-        const message = `${current.title} is added to your account the next time you start FMod. If the game is open, close it and launch again.`;
+        const message = `${current.title} is added to your account the next time you start FMod on PC. If the game is open, close it and launch again.`;
         showStatus("done", "Payment complete. Thank you!", message, [dismissButton()]);
         clearCheckout();
         reload();

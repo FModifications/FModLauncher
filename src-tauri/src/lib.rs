@@ -55,6 +55,7 @@ pub fn run() {
             auth::open_checkout,
             auth::get_quests,
             auth::get_leaderboard,
+            auth::get_arena_leaderboard,
             auth::get_friends,
             auth::update_friend,
             auth::send_presence,

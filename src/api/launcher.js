@@ -18,6 +18,7 @@ const commands = {
   openCheckout: "open_checkout",
   quests: "get_quests",
   leaderboard: "get_leaderboard",
+  arenaLeaderboard: "get_arena_leaderboard",
   friends: "get_friends",
   friend: "update_friend",
   presence: "send_presence",

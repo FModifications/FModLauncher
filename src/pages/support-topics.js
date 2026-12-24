@@ -161,17 +161,22 @@ export const supportTopics = [
   {
     id: "purchases",
     title: "Purchases and subscriptions",
-    summary: "When your purchase arrives, and how to cancel or change a plan.",
-    keywords: "buy store stripe payment subscription crew pro full locker cancel refund v-bucks",
+    summary: "When your purchase and Discord role arrive, and how to cancel a subscription.",
+    keywords:
+      "buy store stripe payment bundle starter supporter og exclusives discord role donator bronze silver gold ultimate subscription crew pro full locker cancel refund v-bucks",
     intro: "Everything in the Store is paid on Stripe Checkout in your browser. Your card details go straight to Stripe; FMod never sees them.",
     sections: [
       {
         title: "Good to know",
         items: [
-          "Your purchase is added the next time you start FMod. If the game is open, close it and launch again.",
-          "Plans give their V-Bucks and perks every month until you cancel.",
-          "Under Your plan in the FMod Store, choose Cancel subscription or Resume renewal. You keep your perks through the current billing period.",
-          "To change plans, cancel your current plan on the website first, then subscribe to the new one.",
+          "Your purchase is added the next time you start FMod on PC. If the game is open, close it and launch again.",
+          "Everything in the Store is a one-time purchase. Each offer lists what you get.",
+          "Every Store purchase includes a Discord role: Starter Pack is Bronze Donator, Supporter Pack and OG Bundle are Silver Donator, " +
+            "Exclusives Bundle is Gold Donator, and Full Locker is Ultimate Donator.",
+          "To get your role, join the FMod Discord with the Discord account linked to your FMod account. You get it the next time you start FMod.",
+          "Subscriptions are no longer sold. If you still have one, you keep your perks until the end of the month you've paid for.",
+          "To cancel a subscription, choose Manage subscription under Your plan in the FMod Store, then Cancel subscription on the website. " +
+            "You can't resume it later.",
           "Still missing something after restarting FMod? Ask in the FMod Discord and include the email from your receipt.",
         ],
       },

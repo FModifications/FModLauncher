@@ -121,6 +121,14 @@ pub async fn get_leaderboard(
 }
 
 #[tauri::command]
+pub async fn get_arena_leaderboard(state: State<'_, AppState>) -> Result<Value, String> {
+    state
+        .backend
+        .get(Endpoint::ArenaLeaderboard.path(), true)
+        .await
+}
+
+#[tauri::command]
 pub async fn get_friends(state: State<'_, AppState>) -> Result<Value, String> {
     state.backend.get(Endpoint::Friends.path(), true).await
 }

@@ -3,12 +3,15 @@ import combobox from "../ui/combobox.js";
 import { element, emptyState, heading, replace } from "../ui/dom.js";
 import { icon } from "../ui/icons.js";
 import { loadingState } from "../ui/page-loader.js";
+import arenaStandings from "./leaderboard-arena.js";
 
 const periods = [
   { value: "daily", label: "Daily" },
   { value: "weekly", label: "Weekly" },
   { value: "monthly", label: "Monthly" },
 ];
+
+const arena = { value: "arena", label: "Arena" };
 
 const metrics = [
   { value: "wins", label: "Wins", singular: "Win" },
@@ -106,6 +109,11 @@ export default function leaderboard() {
   let timer;
 
   function tick() {
+    if (period === arena) {
+      description.textContent = "All-time Hype from Late Game Arena";
+      return;
+    }
+
     const now = Date.now();
     if (now >= deadline) {
       deadline = nextReset(period.value, now);
@@ -118,9 +126,9 @@ export default function leaderboard() {
 
   const title = heading("Leaderboard", description, refresh);
   const tabs = element("div", { className: "filter-group", role: "group", "aria-label": "Leaderboard period" });
-  const results = element("section", { id: "rankings", "aria-label": "Battle Royale standings" });
+  const results = element("section", { id: "rankings", "aria-label": "Standings" });
 
-  for (const item of periods) {
+  for (const item of [...periods, arena]) {
     const button = element("button", { type: "button", "aria-controls": "rankings", "aria-pressed": String(period === item) }, item.label);
     button.addEventListener("click", () => {
       if (period === item) {
@@ -128,6 +136,7 @@ export default function leaderboard() {
       }
 
       period = item;
+      sort.hidden = period === arena;
       deadline = nextReset(period.value, Date.now());
       window.clearTimeout(timer);
       tick();
@@ -159,9 +168,10 @@ export default function leaderboard() {
     replace(results, loadingState("Loading rankings…"));
 
     try {
-      const entries = await request("leaderboard", { period: period.value, sort: metric.value });
+      const isArena = period === arena;
+      const data = isArena ? await request("arenaLeaderboard") : await request("leaderboard", { period: period.value, sort: metric.value });
       if (revision === generation) {
-        replace(results, standings(entries, metric));
+        replace(results, isArena ? arenaStandings(data) : standings(data, metric));
       }
     } catch (error) {
       if (revision === generation) {
